@@ -5,7 +5,6 @@ For syntax and built-in function explanation please refer to the original librar
 ## Usage
 
 ```C#
-using Codeless.Data;
 Waterpipe.Evaluate("The value is {{value}}.", new { value = 1 }); // The value is 1.
 ```
 
@@ -17,7 +16,8 @@ So that both the templates and extensions work as close as the original engine.
 A pipe function is simply a method registered on the `Waterpipe` class. The first argument is the piped value; while the remaining arguments are taken from the pipe.
 
 ```C#
-Waterpipe.RegisterFunction("bark", (name, pet) => String.Concat(name, "'s ", pet, " barks!"));
+Waterpipe.RegisterFunction("bark", 
+    (name, pet) => String.Concat(name, "'s ", pet, " barks!"));
 ```
 
 ### Variadic Pipe Function
@@ -48,6 +48,9 @@ Waterpipe.RegisterFunction("dosomething", (PipeContext pipe) => {
     return fn.Invoke(pipe.Value);
 });
 
+// Input:
+//     new { value = 1 }
+//
 // {{value dosomething [ + 1 ]}} -> "2"
 ```
 
